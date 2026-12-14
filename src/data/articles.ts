@@ -18,6 +18,38 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "youthlab-wroclaw-bootcamp",
+    title: "YouthLab Wrocław: bezpłatny bootcamp projektowy w ferie",
+    eyebrow: "Dla uczniów 15–20 lat · Ferie zimowe 2027",
+    lead: "Dwa tygodnie ferii, 6 godzin praktycznych zajęć dziennie i własnoręcznie zrobiony przedmiot na koniec. Bez opłat i bez wymaganego doświadczenia. Zgłoszenia przyjmowane są do 6 stycznia 2027, do godz. 23:59.",
+    summary: "Bezpłatny bootcamp technologiczny YouthLab Wrocław (18–29 stycznia 2027) dla uczniów w wieku 15–20 lat: projektowanie graficzne 2D albo projektowanie produktu 3D, praca na maszynach, obiad i przekąski, dyplom. Kto może się zgłosić, jak i do kiedy.",
+    publishedAt: "2026-12-14",
+    readingMinutes: 4,
+    tone: "green",
+    furtherReading: [
+      {
+        label: "YouthLab Wrocław: program i zgłoszenia",
+        description: "Strona organizatora z opisem obu ścieżek, planem dni, prowadzącymi i odpowiedziami na pytania.",
+        href: "https://robisz.to/youthlabwroclaw/",
+      },
+      {
+        label: "YouthLab Wrocław: formularz zgłoszeniowy",
+        description: "Zgłoszenie zajmuje ok. 10 minut. Każda osoba zgłasza się indywidualnie.",
+        href: "https://forms.gle/neYkuRvnRBUw6sif6",
+      },
+      {
+        label: "Regulamin rekrutacji i uczestnictwa w projekcie „YouthLab Wrocław”",
+        description: "Szczegółowe zasady rekrutacji i udziału; przeczytaj go przed wysłaniem zgłoszenia.",
+        href: "https://drive.google.com/file/d/1RwCoqdNQjeDIqQXJDxMArIh5caWMMW_g/view?usp=sharing",
+      },
+      {
+        label: "Robisz to: Instagram",
+        description: "Profil organizatora, na którym pokazują, co powstaje w pracowni.",
+        href: "https://www.instagram.com/robisz.to/",
+      },
+    ],
+  },
+  {
     slug: "zpe-pierwsze-logowanie",
     title: "ZPE: kartka z loginem i hasłem to nie makulatura",
     eyebrow: "Dla uczniów · Zintegrowana Platforma Edukacyjna",

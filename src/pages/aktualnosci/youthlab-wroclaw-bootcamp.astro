@@ -1,0 +1,293 @@
+---
+import { ArrowLeft, CalendarDays, Clock3, ExternalLink, MapPin, Palette, Box, Users } from "lucide-astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { articleBySlug } from "@data/articles";
+import { fullDate } from "../../lib/eventDate";
+import { sitePath } from "../../lib/paths";
+
+const article = articleBySlug("youthlab-wroclaw-bootcamp")!;
+
+const formUrl = "https://forms.gle/neYkuRvnRBUw6sif6";
+const programUrl = "https://robisz.to/youthlabwroclaw/";
+const regulaminUrl = "https://drive.google.com/file/d/1RwCoqdNQjeDIqQXJDxMArIh5caWMMW_g/view?usp=sharing";
+---
+
+<BaseLayout title={`${article.title} | Strefa Ucznia ZSZ5`} description={article.summary}>
+  <header class:list={["topic-hero", `tone-${article.tone}`]}>
+    <div class="container">
+      <a class="text-link" href={sitePath("/aktualnosci/")}><ArrowLeft size={18} aria-hidden="true" /> Aktualności</a>
+      <p class="eyebrow">{article.eyebrow}</p>
+      <h1>{article.title}</h1>
+      <p class="lead">{article.lead}</p>
+      <p class="article-meta">
+        <time datetime={article.publishedAt}>{fullDate(article.publishedAt)}</time>
+        <span><Clock3 size={16} aria-hidden="true" /> czas czytania: {article.readingMinutes} minuty</span>
+      </p>
+    </div>
+  </header>
+
+  <div class="container article-layout">
+    <article class="article-body">
+      <p class="article-intro">W ferie zimowe możesz przez dwa tygodnie projektować i robić prawdziwe rzeczy: breloki, biżuterię, naszywki albo prototyp własnego produktu. Na maszynach, pod okiem fachowców, za darmo. Jeśli masz 15–20 lat i uczysz się w szkole ponadpodstawowej, to oferta także dla Ciebie.</p>
+
+      <h2>Co to jest YouthLab</h2>
+
+      <p>YouthLab Wrocław to bezpłatny bootcamp technologiczny dla młodzieży. Organizuje go Stowarzyszenie Robisz to we współpracy z Fundacją Orange. Zajęcia mają formę praktycznych warsztatów: dużo pracy własnymi rękami, mało siedzenia nad teorią. Na koniec dostaje się dyplom potwierdzający zdobyte umiejętności.</p>
+
+      <p>Nie musisz mieć żadnego doświadczenia. Według organizatorów wystarczy ciekawość i chęć tworzenia.</p>
+
+      <div class="article-box facts-box">
+        <h2 class="box-heading"><CalendarDays size={24} aria-hidden="true" /> Najważniejsze informacje</h2>
+        <ul class="box-list">
+          <li><strong>Termin zajęć:</strong> 18–29 stycznia 2027 (ferie zimowe), od poniedziałku do piątku.</li>
+          <li><strong>Godziny:</strong> 9:00–15:30, w tym przerwa obiadowa. Obiad i przekąski zapewnia organizator.</li>
+          <li><strong>Miejsce:</strong> Elektroniczne Zakłady Naukowe, ul. Braniborska 57, Wrocław.</li>
+          <li><strong>Kto może się zgłosić:</strong> osoby w wieku 15–20 lat, które uczą się w szkołach ponadpodstawowych i mogą regularnie uczestniczyć w zajęciach zgodnie z harmonogramem.</li>
+          <li><strong>Koszt:</strong> udział jest bezpłatny.</li>
+          <li><strong>Zgłoszenia do:</strong> 6 stycznia 2027, do godz. 23:59.</li>
+        </ul>
+      </div>
+
+      <p class="poster-actions">
+        <a class="button primary" href={formUrl} target="_blank" rel="noreferrer">Wypełnij formularz zgłoszeniowy</a>
+      </p>
+
+      <h2>Wybierz jedną z dwóch ścieżek</h2>
+
+      <p>Podczas zgłoszenia wybierasz ścieżkę, która bardziej Ci odpowiada. Obie kończą się własnym projektem.</p>
+
+      <div class="track-grid">
+        <section class="track-card">
+          <h3><Palette size={22} aria-hidden="true" /> 2D: projektowanie graficzne</h3>
+          <p class="track-tagline">Od pierwszego szkicu do własnej marki</p>
+          <ul>
+            <li>projektowanie grafik, logotypów i ilustracji na iPadzie,</li>
+            <li>obsługa maszyn CNC: lasera, plotera tnącego i hafciarki,</li>
+            <li>własne produkty: naszywki, biżuteria, naklejki, breloki,</li>
+            <li>AI do generowania pomysłów, grafik i treści,</li>
+            <li>projekt identyfikacji wizualnej marki wraz z gadżetami, robiony w zespole.</li>
+          </ul>
+        </section>
+
+        <section class="track-card">
+          <h3><Box size={22} aria-hidden="true" /> 3D: projektowanie produktu</h3>
+          <p class="track-tagline">Wymyśl to. Wydrukuj to.</p>
+          <ul>
+            <li>modelowanie 3D,</li>
+            <li>drukarki 3D i ploter laserowy,</li>
+            <li>budowa prototypów, od pomysłu do działającego modelu,</li>
+            <li>AI do szukania rozwiązań i tworzenia modeli 3D,</li>
+            <li>produkt budowany w zespole, który odpowiada na prawdziwy problem.</li>
+          </ul>
+        </section>
+      </div>
+
+      <h2>Co zyskasz poza samym projektem</h2>
+
+      <ul class="plain-list">
+        <li><strong>Praktykę na prawdziwych maszynach</strong> pod okiem doświadczonych prowadzących.</li>
+        <li><strong>Pracę w zespole</strong> nad projektami cyfrowymi i fizycznymi.</li>
+        <li><strong>Umiejętność świadomego korzystania z AI</strong>, w tym zbudowanie własnego asystenta AI.</li>
+        <li><strong>Przygotowanie do rozmowy o pracę</strong> z wykorzystaniem AI i ćwiczenie prezentowania siebie.</li>
+        <li><strong>Dyplom</strong> potwierdzający umiejętności oraz projekty, które możesz pokazać, gdy zaczniesz szukać pierwszej pracy.</li>
+      </ul>
+
+      <h2>Jak się zgłosić</h2>
+
+      <ol class="apply-steps">
+        <li>
+          <strong>Przeczytaj program i regulamin.</strong>
+          <span>Opis ścieżek i plan dni znajdziesz na <a href={programUrl} target="_blank" rel="noreferrer">stronie organizatora</a>. Regulamin rekrutacji i uczestnictwa jest <a href={regulaminUrl} target="_blank" rel="noreferrer">tutaj</a>.</span>
+        </li>
+        <li>
+          <strong>Wypełnij formularz do 6 stycznia 2027, do godz. 23:59.</strong>
+          <span>Zarezerwuj około 10 minut. Każda osoba zgłasza się indywidualnie, więc jeśli chcecie iść razem z kolegą lub koleżanką, każde z Was wypełnia własny formularz.</span>
+        </li>
+        <li>
+          <strong>Poczekaj na decyzję organizatorów.</strong>
+          <span>Uczestników rekrutacji wybierają organizatorzy. Zajęcia odbywają się w grupach 12-osobowych, więc nie zwlekaj ze zgłoszeniem.</span>
+        </li>
+      </ol>
+
+      <div class="callout">
+        <Users size={28} aria-hidden="true" />
+        <div>
+          <h2>Masz pytania albo jesteś rodzicem?</h2>
+          <p>Szczegółowe zasady rekrutacji i udziału, także dla osób niepełnoletnich, opisuje regulamin projektu. Przeczytaj go przed wysłaniem zgłoszenia. Z organizatorem możesz też skontaktować się bezpośrednio: <a href="mailto:wroclaw@robisz.to">wroclaw@robisz.to</a>, tel. 789 218 279.</p>
+        </div>
+      </div>
+
+      <p class="poster-actions">
+        <a class="button primary" href={formUrl} target="_blank" rel="noreferrer">Zgłoś się do YouthLab</a>
+        <a class="button" href={programUrl} target="_blank" rel="noreferrer"><ExternalLink size={18} aria-hidden="true" /> Zobacz program</a>
+      </p>
+
+      <div class="article-box school-box">
+        <h2 class="box-heading"><MapPin size={24} aria-hidden="true" /> W skrócie</h2>
+        <ol class="box-list">
+          <li>Bezpłatny bootcamp w ferie: 18–29 stycznia 2027, pn.–pt., 9:00–15:30.</li>
+          <li>Dla osób w wieku 15–20 lat ze szkół ponadpodstawowych. Doświadczenie niepotrzebne.</li>
+          <li>Wybierasz: grafika 2D albo projektowanie produktu 3D.</li>
+          <li>Obiad i przekąski zapewnione. Miejsce: ul. Braniborska 57, Wrocław.</li>
+          <li>Zgłoszenie przez formularz do 6 stycznia 2027, do godz. 23:59.</li>
+        </ol>
+      </div>
+
+      <section class="article-sources" aria-labelledby="article-sources-heading">
+        <h2 id="article-sources-heading">Linki</h2>
+        <p>Strony organizatora, na których oparto ten tekst.</p>
+        <div class="topic-resource-list">
+          {article.furtherReading.map((link) => (
+            <a href={link.href} target="_blank" rel="noreferrer">
+              <span><strong>{link.label}</strong><small>{link.description}</small></span>
+              <ExternalLink size={20} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+        <p class="source-note">YouthLab Wrocław to projekt Stowarzyszenia Robisz to, realizowany we współpracy z Fundacją Orange. Rekrutację prowadzą organizatorzy, nie szkoła. Aktualne informacje i zasady są na stronie robisz.to.</p>
+      </section>
+    </article>
+
+    <aside class="topic-sidebar">
+      <p class="eyebrow">Powiązane informacje</p>
+      <nav aria-label="Skróty">
+        <a href={sitePath("/aktualnosci/")}>Wszystkie aktualności</a>
+        <a href={sitePath("/pomoc/")}>Pomoc i kontakt</a>
+      </nav>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .topic-hero .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 24px;
+    color: var(--muted);
+    font-weight: 750;
+  }
+
+  .article-box.facts-box {
+    border-left-color: var(--green);
+  }
+
+  .article-body .box-heading {
+    margin-top: 0;
+  }
+
+  .article-body .article-box p {
+    font-size: 1rem;
+  }
+
+  .track-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .track-card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    padding: 18px 20px;
+  }
+
+  .article-body .track-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .track-tagline {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-weight: 750;
+  }
+
+  .track-card ul {
+    margin: 12px 0 0;
+    padding-left: 20px;
+  }
+
+  .track-card li + li {
+    margin-top: 6px;
+  }
+
+  .plain-list {
+    margin: 16px 0 0;
+    padding-left: 22px;
+  }
+
+  .plain-list li + li {
+    margin-top: 10px;
+  }
+
+  .apply-steps {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .apply-steps li {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    padding: 16px 18px 16px 62px;
+    counter-increment: step;
+  }
+
+  .apply-steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    font-weight: 800;
+  }
+
+  html[data-theme="dark"] .apply-steps li::before {
+    color: #0b1a10;
+  }
+
+  .apply-steps li span {
+    color: var(--muted);
+  }
+
+  .article-body .callout {
+    margin-top: 24px;
+  }
+
+  .article-body .callout h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+  }
+
+  .article-body .poster-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  @media (max-width: 720px) {
+    .track-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

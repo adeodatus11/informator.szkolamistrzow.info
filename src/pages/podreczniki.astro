@@ -1,8 +1,8 @@
 ---
 import {
-  ArrowDown,
   ArrowRight,
   BookCheck,
+  ChevronDown,
   CheckCircle2,
   Download,
   ExternalLink,
@@ -18,15 +18,16 @@ import { sitePath } from "../lib/paths";
 
 const vocationalSchool = textbookDocuments.find((document) => document.id === "branzowa")!;
 const technical = textbookDocuments.find((document) => document.id === "technikum")!;
+const vocationalSchoolSecond = textbookDocuments.find((document) => document.id === "branzowa-ii")!;
 ---
 
-<BaseLayout title="Podręczniki 2026/2027 | Strefa Ucznia ZSZ5" description="Aktualne wykazy podręczników ZSZ5 dla Branżowej Szkoły I stopnia i Technikum nr 5, uporządkowane według zawodów, kierunków i klas.">
+<BaseLayout title="Podręczniki 2026/2027 | Strefa Ucznia ZSZ5" description="Aktualne wykazy podręczników ZSZ5 dla Technikum, Branżowej Szkoły I stopnia i Branżowej Szkoły II stopnia, uporządkowane według kierunków, zawodów i klas.">
   <section class="page-hero textbook-hero">
     <div class="container hero-layout">
       <div>
         <p class="eyebrow">Aktualne wykazy ZSZ5 · rok szkolny 2026/2027</p>
         <h1>Podręczniki</h1>
-        <p class="lead">Wybierz typ szkoły, a następnie kliknij swój zawód lub kierunek. Zobaczysz przypisane podręczniki, klasy i części bez przeglądania całej tabeli PDF.</p>
+        <p class="lead">Najpierw rozwiń właściwy typ szkoły: Technikum, Branżową Szkołę I stopnia albo Branżową Szkołę II stopnia. Następnie wybierz swój kierunek lub zawód.</p>
       </div>
       <aside class="publication-card" aria-label="Status wykazów">
         <BookCheck size={30} aria-hidden="true" />
@@ -37,22 +38,14 @@ const technical = textbookDocuments.find((document) => document.id === "techniku
     </div>
   </section>
 
-  <nav class="school-picker" aria-label="Wybierz typ szkoły">
-    <div class="container school-picker-inner">
-      <span>Przejdź do wykazu:</span>
-      <a href="#branzowa">Branżowa Szkoła I stopnia <ArrowDown size={17} aria-hidden="true" /></a>
-      <a href="#technikum">Technikum <ArrowDown size={17} aria-hidden="true" /></a>
-    </div>
-  </nav>
-
   <section class="band band-soft" aria-labelledby="before-download">
     <div class="container two-column-info">
       <div>
         <p class="eyebrow">Zanim otworzysz wykaz</p>
         <h2 id="before-download">Jak znaleźć właściwą książkę</h2>
         <ol class="decision-steps">
-          <li><span>1</span><div><strong>Typ szkoły</strong><p>Branżowa Szkoła I stopnia albo Technikum.</p></div></li>
-          <li><span>2</span><div><strong>Zawód lub kierunek</strong><p>Kliknij na przykład „Cukiernik”, „Fryzjer” albo „Technik handlowiec”.</p></div></li>
+          <li><span>1</span><div><strong>Typ szkoły</strong><p>Rozwiń Technikum, Branżową Szkołę I stopnia albo Branżową Szkołę II stopnia.</p></div></li>
+          <li><span>2</span><div><strong>Kierunek lub zawód</strong><p>Dopiero potem kliknij na przykład „Cukiernik”, „Fryzjer” albo „Technik handlowiec”.</p></div></li>
           <li><span>3</span><div><strong>Klasa</strong><p>Na rozwiniętej liście sprawdź oznaczenie klasy oraz właściwą część książki.</p></div></li>
         </ol>
       </div>
@@ -64,51 +57,86 @@ const technical = textbookDocuments.find((document) => document.id === "techniku
     </div>
   </section>
 
-  <section class="band textbook-section bs-section" id="branzowa" aria-labelledby="branzowa-heading">
+  <section class="band textbook-section" id="wykazy" aria-labelledby="catalogue-heading">
     <div class="container">
-      <div class="document-heading">
-        <div>
-          <p class="eyebrow">{vocationalSchool.audience}</p>
-          <h2 id="branzowa-heading">{vocationalSchool.title}</h2>
-          <p>{vocationalSchool.description}</p>
-        </div>
-        <div class="document-actions">
-          <a class="document-link" href={sitePath(vocationalSchool.href)} target="_blank" rel="noreferrer">
-            <FileText size={25} aria-hidden="true" />
-            <span><strong>Otwórz pełny wykaz</strong><small>Lokalna kopia PDF · {vocationalSchool.fileSize} · {vocationalSchool.pages} strony</small></span>
-            <Download size={19} aria-hidden="true" />
-          </a>
-          <a class="official-document-link" href={vocationalSchool.officialHref} target="_blank" rel="noreferrer">Oryginał dokumentu w EduPage <ExternalLink size={16} aria-hidden="true" /></a>
-        </div>
+      <div class="section-heading catalogue-heading">
+        <p class="eyebrow">Wybór dwuetapowy</p>
+        <h2 id="catalogue-heading">Najpierw wybierz typ szkoły</h2>
+        <p>Rozwiń tylko właściwą sekcję. Wewnątrz znajdziesz wybór kierunku lub zawodu.</p>
       </div>
 
-      <TextbookBrowser document={vocationalSchool} />
+      <div class="school-catalogues">
+        <details class="school-catalogue catalogue-technikum" open>
+          <summary>
+            <span class="school-number">1</span>
+            <span><strong>Klasy Technikum</strong><small>2 kierunki · klasy 1-5</small></span>
+            <ChevronDown size={24} aria-hidden="true" />
+          </summary>
+          <div class="school-catalogue-content">
+            <div class="document-heading">
+              <div>
+                <p class="eyebrow">{technical.audience}</p>
+                <h3>{technical.title}</h3>
+                <p>{technical.description}</p>
+              </div>
+              <div class="document-actions">
+                <a class="document-link" href={sitePath(technical.href!)} target="_blank" rel="noreferrer">
+                  <FileText size={25} aria-hidden="true" />
+                  <span><strong>Otwórz pełny wykaz</strong><small>Lokalna kopia PDF · {technical.fileSize} · {technical.pages} stron</small></span>
+                  <Download size={19} aria-hidden="true" />
+                </a>
+                <a class="official-document-link" href={technical.officialHref} target="_blank" rel="noreferrer">Oryginał dokumentu w EduPage <ExternalLink size={16} aria-hidden="true" /></a>
+              </div>
+            </div>
+            <TextbookBrowser document={technical} />
+            <a class="text-link guide-link" href={sitePath("/technikum/")}>Przejdź do przewodnika ucznia Technikum nr 5 <ArrowRight size={18} aria-hidden="true" /></a>
+          </div>
+        </details>
 
-      <a class="text-link guide-link" href={sitePath("/branzowa/")}>Przejdź do przewodnika ucznia Branżowej Szkoły I stopnia <ArrowRight size={18} aria-hidden="true" /></a>
-    </div>
-  </section>
+        <details class="school-catalogue catalogue-branzowa">
+          <summary>
+            <span class="school-number">2</span>
+            <span><strong>Klasy Branżowej Szkoły I stopnia (BS I)</strong><small>5 wykazów zawodów i klas · klasy 1-3</small></span>
+            <ChevronDown size={24} aria-hidden="true" />
+          </summary>
+          <div class="school-catalogue-content">
+            <div class="document-heading">
+              <div>
+                <p class="eyebrow">{vocationalSchool.audience}</p>
+                <h3>{vocationalSchool.title}</h3>
+                <p>{vocationalSchool.description}</p>
+              </div>
+              <div class="document-actions">
+                <a class="document-link" href={sitePath(vocationalSchool.href!)} target="_blank" rel="noreferrer">
+                  <FileText size={25} aria-hidden="true" />
+                  <span><strong>Otwórz pełny wykaz</strong><small>Lokalna kopia PDF · {vocationalSchool.fileSize} · {vocationalSchool.pages} strony</small></span>
+                  <Download size={19} aria-hidden="true" />
+                </a>
+                <a class="official-document-link" href={vocationalSchool.officialHref} target="_blank" rel="noreferrer">Oryginał dokumentu w EduPage <ExternalLink size={16} aria-hidden="true" /></a>
+              </div>
+            </div>
+            <TextbookBrowser document={vocationalSchool} />
+            <a class="text-link guide-link" href={sitePath("/branzowa/")}>Przejdź do przewodnika ucznia Branżowej Szkoły I stopnia <ArrowRight size={18} aria-hidden="true" /></a>
+          </div>
+        </details>
 
-  <section class="band band-soft textbook-section t5-section" id="technikum" aria-labelledby="technikum-heading">
-    <div class="container">
-      <div class="document-heading">
-        <div>
-          <p class="eyebrow">{technical.audience}</p>
-          <h2 id="technikum-heading">{technical.title}</h2>
-          <p>{technical.description}</p>
-        </div>
-        <div class="document-actions">
-          <a class="document-link" href={sitePath(technical.href)} target="_blank" rel="noreferrer">
-            <FileText size={25} aria-hidden="true" />
-            <span><strong>Otwórz pełny wykaz</strong><small>Lokalna kopia PDF · {technical.fileSize} · {technical.pages} stron</small></span>
-            <Download size={19} aria-hidden="true" />
-          </a>
-          <a class="official-document-link" href={technical.officialHref} target="_blank" rel="noreferrer">Oryginał dokumentu w EduPage <ExternalLink size={16} aria-hidden="true" /></a>
-        </div>
+        <details class="school-catalogue catalogue-branzowa-ii">
+          <summary>
+            <span class="school-number">3</span>
+            <span><strong>Klasy Branżowej Szkoły II stopnia (BS II)</strong><small>Wykaz 2026/2027 nie został jeszcze opublikowany</small></span>
+            <ChevronDown size={24} aria-hidden="true" />
+          </summary>
+          <div class="school-catalogue-content pending-catalogue">
+            <div>
+              <p class="eyebrow">{vocationalSchoolSecond.audience}</p>
+              <h3>{vocationalSchoolSecond.title}</h3>
+              <p>{vocationalSchoolSecond.description}</p>
+              <p class="pending-notice"><strong>{vocationalSchoolSecond.notice}</strong></p>
+              <a class="button secondary" href={vocationalSchoolSecond.officialHref} target="_blank" rel="noreferrer">Sprawdź stronę podręczników ZSZ5 <ExternalLink size={18} aria-hidden="true" /></a>
+            </div>
+          </div>
+        </details>
       </div>
-
-      <TextbookBrowser document={technical} />
-
-      <a class="text-link guide-link" href={sitePath("/technikum/")}>Przejdź do przewodnika ucznia Technikum nr 5 <ArrowRight size={18} aria-hidden="true" /></a>
     </div>
   </section>
 
@@ -148,6 +176,20 @@ const technical = textbookDocuments.find((document) => document.id === "techniku
     <SourceLinks ids={["zsz5-textbooks-2026", "statut-zsz5"]} />
   </div>
 </BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".school-catalogues").forEach((group) => {
+    const catalogues = [...group.querySelectorAll<HTMLDetailsElement>(".school-catalogue")];
+    catalogues.forEach((catalogue) => {
+      catalogue.addEventListener("toggle", () => {
+        if (!catalogue.open) return;
+        catalogues.forEach((other) => {
+          if (other !== catalogue) other.open = false;
+        });
+      });
+    });
+  });
+</script>
 
 <style>
   .textbook-hero {
@@ -198,42 +240,6 @@ const technical = textbookDocuments.find((document) => document.id === "techniku
     font-size: 1.25rem;
   }
 
-  .school-picker {
-    position: sticky;
-    z-index: 20;
-    top: 108px;
-    border-block: 1px solid var(--line);
-    background: var(--paper);
-  }
-
-  .school-picker-inner {
-    min-height: 68px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .school-picker-inner > span {
-    margin-right: auto;
-    color: var(--muted);
-    font-weight: 750;
-  }
-
-  .school-picker a {
-    min-height: 42px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    border-bottom: 3px solid var(--green);
-    padding: 7px 4px;
-    font-weight: 800;
-    text-decoration: none;
-  }
-
-  .school-picker a:last-child {
-    border-bottom-color: var(--blue);
-  }
-
   .decision-steps {
     display: grid;
     gap: 18px;
@@ -265,13 +271,142 @@ const technical = textbookDocuments.find((document) => document.id === "techniku
   }
 
   .textbook-section {
-    scroll-margin-top: 178px;
+    background: var(--soft);
+  }
+
+  .catalogue-heading {
+    max-width: 760px;
+    margin-bottom: 30px;
+  }
+
+  .catalogue-heading > p:last-child {
+    margin-top: 10px;
+    color: var(--muted);
+  }
+
+  .school-catalogues {
+    border-top: 1px solid var(--line);
+  }
+
+  .school-catalogue {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .school-catalogue > summary {
+    min-height: 92px;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: center;
+    background: var(--paper);
+    padding: 18px 22px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .school-catalogue > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .school-catalogue > summary:hover {
+    background: var(--soft);
+  }
+
+  .school-catalogue > summary:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: -3px;
+  }
+
+  .school-catalogue > summary strong,
+  .school-catalogue > summary small {
+    display: block;
+  }
+
+  .school-catalogue > summary strong {
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+
+  .school-catalogue > summary small {
+    margin-top: 4px;
+    color: var(--muted);
+  }
+
+  .school-catalogue > summary > svg {
+    transition: transform 160ms ease;
+  }
+
+  .school-catalogue[open] > summary > svg {
+    transform: rotate(180deg);
+  }
+
+  .school-number {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--blue);
+    color: white;
+    font-weight: 850;
+  }
+
+  .catalogue-branzowa .school-number {
+    background: var(--green);
+  }
+
+  .catalogue-branzowa-ii .school-number {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  .school-catalogue-content {
+    border-top: 4px solid var(--blue);
+    background: var(--paper);
+    padding: 34px 28px 38px;
+  }
+
+  .catalogue-branzowa .school-catalogue-content {
+    border-top-color: var(--green);
+  }
+
+  .catalogue-branzowa-ii .school-catalogue-content {
+    border-top-color: var(--yellow);
+  }
+
+  .pending-catalogue > div {
+    max-width: 780px;
+  }
+
+  .pending-catalogue h3 {
+    margin-top: 4px;
+    font-size: 1.55rem;
+  }
+
+  .pending-catalogue > div > p:not(.eyebrow) {
+    margin-top: 10px;
+    color: var(--muted);
+  }
+
+  .pending-catalogue .pending-notice {
+    border-left: 4px solid var(--yellow);
+    background: var(--yellow-soft);
+    padding: 14px 16px;
+    color: var(--ink);
+  }
+
+  .pending-catalogue .button {
+    margin-top: 20px;
   }
 
   .document-heading {
     align-items: end;
     padding-bottom: 30px;
     border-bottom: 1px solid var(--line);
+  }
+
+  .document-heading h3 {
+    font-size: 1.55rem;
   }
 
   .document-actions {
@@ -299,7 +434,7 @@ const technical = textbookDocuments.find((document) => document.id === "techniku
     text-decoration: none;
   }
 
-  .t5-section .document-link {
+  .catalogue-technikum .document-link {
     border-left-color: var(--blue);
   }
 
@@ -376,13 +511,6 @@ const technical = textbookDocuments.find((document) => document.id === "techniku
       gap: 28px;
     }
 
-    .school-picker {
-      top: 82px;
-    }
-
-    .textbook-section {
-      scroll-margin-top: 152px;
-    }
   }
 
   @media (max-width: 680px) {
@@ -390,27 +518,28 @@ const technical = textbookDocuments.find((document) => document.id === "techniku
       background: var(--green-soft);
     }
 
-    .school-picker {
-      position: static;
+    .school-catalogue > summary {
+      min-height: 82px;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      gap: 11px;
+      padding: 15px 12px;
     }
 
-    .school-picker-inner {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 4px;
-      padding-block: 13px;
+    .school-number {
+      width: 34px;
+      height: 34px;
     }
 
-    .school-picker-inner > span {
-      margin: 0 0 4px;
+    .school-catalogue > summary strong {
+      font-size: 1rem;
     }
 
-    .school-picker a {
-      justify-content: space-between;
+    .school-catalogue > summary small {
+      font-size: 0.78rem;
     }
 
-    .textbook-section {
-      scroll-margin-top: 82px;
+    .school-catalogue-content {
+      padding: 25px 14px 30px;
     }
 
     .document-link {

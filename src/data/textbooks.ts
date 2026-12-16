@@ -17,14 +17,15 @@ export type TextbookProgramme = {
 };
 
 export type TextbookDocument = {
-  id: "branzowa" | "technikum";
+  id: "branzowa" | "branzowa-ii" | "technikum";
   audience: string;
   title: string;
   description: string;
-  href: string;
+  href?: string;
   officialHref: string;
-  fileSize: string;
-  pages: number;
+  fileSize?: string;
+  pages?: number;
+  notice?: string;
   programmes: TextbookProgramme[];
 };
 
@@ -155,12 +156,22 @@ export const textbookDocuments: TextbookDocument[] = [
       { slug: "technik-handlowiec", name: "Technik handlowiec", classes: "klasy 1-5", description: "Geografia w zakresie rozszerzonym, biologia w zakresie podstawowym oraz podręczniki zawodowe z handlu i sprzedaży.", notice: "W klasach pierwszych podręczniki do przedmiotów zawodowych będą zamawiane przez nauczyciela na początku roku szkolnego.", entries: [...technicalCommon, ...technicalCommerce] },
     ],
   },
+  {
+    id: "branzowa-ii",
+    audience: "Branżowa Szkoła II stopnia nr 5",
+    title: "Wykaz dla Branżowej Szkoły II stopnia",
+    description: "Na oficjalnej stronie szkoły nie opublikowano jeszcze osobnego wykazu podręczników na rok szkolny 2026/2027 dla Branżowej Szkoły II stopnia.",
+    officialHref: "https://zsz5.edupage.org/a/podreczniki",
+    notice: "Nie kupuj podręczników z wykazu Technikum ani Branżowej Szkoły I stopnia. Lista dla BS II zostanie dodana po opublikowaniu jej przez szkołę.",
+    programmes: [],
+  },
 ];
 
 export const textbookSearchText = textbookDocuments.flatMap((document) => [
   document.audience,
   document.title,
   document.description,
+  document.notice ?? "",
   ...document.programmes.flatMap((programme) => [
     programme.name,
     programme.classes,
